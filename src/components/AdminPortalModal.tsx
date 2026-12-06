@@ -99,7 +99,7 @@ export function AdminPortalModal({
       aria-labelledby="admin-portal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs"
     >
-      <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-xl space-y-6">
+      <div className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white text-slate-900 border border-slate-200 rounded-xl p-6 md:p-8 shadow-xl space-y-6">
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
           <div>
             <h2

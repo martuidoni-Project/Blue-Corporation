@@ -32,7 +32,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-[#060E1F] text-slate-100">
       <Header />
 
       <main className="flex-1 flex flex-col">
