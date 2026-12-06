@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'martuidoni@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidDivision(data) {
+      return data.keys().hasAll([
+          'order',
+          'name',
+          'subtitle',
+          'websiteUrl',
+          'websiteLabel',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'order',
+          'name',
+          'subtitle',
+          'websiteUrl',
+          'websiteLabel',
+          'updatedAt',
+          'updatedBy'
+        ]) &&
+        data.order is string &&
+        data.order.size() >= 1 &&
+        data.order.size() <= 10 &&
+        data.name is string &&
+        data.name.size() >= 2 &&
+        data.name.size() <= 80 &&
+        data.subtitle is string &&
+        data.subtitle.size() >= 2 &&
+        data.subtitle.size() <= 120 &&
+        data.websiteUrl is string &&
+        data.websiteUrl.size() >= 8 &&
+        data.websiteUrl.size() <= 300 &&
+        data.websiteUrl.matches('^https?://.+') &&
+        data.websiteLabel is string &&
+        data.websiteLabel.size() >= 3 &&
+        data.websiteLabel.size() <= 120 &&
+        data.updatedAt is timestamp &&
+        data.updatedAt == request.time &&
+        data.updatedBy is string &&
+        data.updatedBy == request.auth.uid;
+    }
+
+    match /divisions/{divisionId} {
+      allow get: if isValidId(divisionId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(divisionId) && isValidDivision(incoming());
+      allow update: if isAdmin() &&
+        isValidId(divisionId) &&
+        isValidDivision(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'order',
+          'name',
+          'subtitle',
+          'websiteUrl',
+          'websiteLabel',
+          'updatedAt',
+          'updatedBy'
+        ]);
+      allow delete: if isAdmin() && isValidId(divisionId);
+    }
+
+    match /admins/{userId} {
+      allow get: if isAdmin() && isValidId(userId);
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

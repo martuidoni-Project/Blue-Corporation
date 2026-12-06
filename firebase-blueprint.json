@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "Division": {
+      "title": "Division",
+      "description": "Public directory entry for a Blue Corporation business division and its external portal link.",
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "description": "Display order prefix such as 01, 02, 03."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Official name of the division."
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Concise one-line descriptor for the division."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 300,
+          "pattern": "^https?://.+",
+          "description": "External website URL for the division."
+        },
+        "websiteLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Human-readable domain label shown on the card."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the verified administrator who last updated the division."
+        }
+      },
+      "required": [
+        "order",
+        "name",
+        "subtitle",
+        "websiteUrl",
+        "websiteLabel",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator record for managing division portal entries.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/divisions/{divisionId}": {
+      "schema": {
+        "$ref": "#/entities/Division"
+      },
+      "description": "Publicly readable corporate division cards managed exclusively by verified administrators."
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Restricted collection of administrator accounts."
+    }
+  }
+}

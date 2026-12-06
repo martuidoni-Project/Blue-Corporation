@@ -1,34 +1,11 @@
 import {ArrowUpRight} from 'lucide-react';
-import {SERVICE_DIVISIONS} from '../data/corporateData';
+import type {DivisionCardItem} from '../services/divisionService';
 
-const SHORT_DIVISIONS = [
-  {
-    id: 'construction',
-    number: '01',
-    name: 'Blue Construction',
-    subtitle: 'Konstruksi & Infrastruktur',
-    websiteUrl: SERVICE_DIVISIONS[0].websiteUrl,
-    websiteLabel: SERVICE_DIVISIONS[0].websiteLabel,
-  },
-  {
-    id: 'realestate',
-    number: '02',
-    name: 'Blue Real Estate',
-    subtitle: 'Properti & Manajemen Aset',
-    websiteUrl: SERVICE_DIVISIONS[1].websiteUrl,
-    websiteLabel: SERVICE_DIVISIONS[1].websiteLabel,
-  },
-  {
-    id: 'autoblue',
-    number: '03',
-    name: 'Auto Blue',
-    subtitle: 'Armada & Otomotif Korporat',
-    websiteUrl: SERVICE_DIVISIONS[2].websiteUrl,
-    websiteLabel: SERVICE_DIVISIONS[2].websiteLabel,
-  },
-] as const;
+interface DivisionPortalProps {
+  divisions: DivisionCardItem[];
+}
 
-export function DivisionPortal() {
+export function DivisionPortal({divisions}: DivisionPortalProps) {
   return (
     <section
       aria-label="Portal Divisi Blue Corporation"
@@ -48,7 +25,7 @@ export function DivisionPortal() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {SHORT_DIVISIONS.map((division) => (
+          {divisions.map((division) => (
             <a
               key={division.id}
               href={division.websiteUrl}
@@ -58,7 +35,7 @@ export function DivisionPortal() {
             >
               <div className="flex items-center justify-between text-slate-400">
                 <span className="font-mono tabular-nums text-xs font-medium">
-                  {division.number}.
+                  {division.order}.
                 </span>
                 <ArrowUpRight className="w-5 h-5 group-hover:text-blue-700 transition-colors" />
               </div>
