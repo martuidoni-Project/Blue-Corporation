@@ -1,0 +1,6 @@
+{
+  "name": "Blue Corporation",
+  "description": "Profil resmi Blue Corporation — solusi terpadu di bidang konstruksi (Blue Construction), pengembangan properti (Blue Real Estate), dan mobilitas otomotif (Auto Blue).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
