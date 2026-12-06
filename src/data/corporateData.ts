@@ -161,8 +161,8 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
     id: 'realestate',
     name: 'Blue Real Estate',
     shortLabel: 'Blue Real Estate',
-    websiteUrl: 'https://realestate.bluecorp.co.id',
-    websiteLabel: 'realestate.bluecorp.co.id',
+    websiteUrl: 'https://blue-real-estate.vercel.app/',
+    websiteLabel: 'blue-real-estate.vercel.app',
     tagline: 'Pengembangan kawasan komersial, residensial premium, dan manajemen aset.',
     description:
       'Divisi pengembangan dan pengelolaan properti yang menghadirkan ruang kerja modern, hunian terpadu ramah pejalan kaki, serta layanan manajemen aset bagi investor institusional dan korporasi.',
