@@ -228,10 +228,10 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
   },
   {
     id: 'autoblue',
-    name: 'Auto Blue',
-    shortLabel: 'Auto Blue',
+    name: 'SOON',
+    shortLabel: 'SOON',
     websiteUrl: 'https://autoblue.co.id',
-    websiteLabel: 'autoblue.co.id',
+    websiteLabel: 'SOON',
     tagline: 'Pengadaan kendaraan korporat, sewa armada, dan transisi kendaraan listrik.',
     description:
       'Divisi otomotif dan mobilitas bisnis yang melayani penjualan kendaraan eksekutif, penyewaan armada operasional jangka panjang, elektrifikasi armada perusahaan, serta jaringan purna jual tersertifikasi.',

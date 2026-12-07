@@ -41,10 +41,10 @@ export const DEFAULT_DIVISION_CARDS: DivisionCardItem[] = [
   {
     id: 'autoblue',
     order: '03',
-    name: SERVICE_DIVISIONS[2].name,
-    subtitle: 'Armada & Otomotif Korporat',
+    name: 'SOON',
+    subtitle: 'SOON',
     websiteUrl: SERVICE_DIVISIONS[2].websiteUrl,
-    websiteLabel: SERVICE_DIVISIONS[2].websiteLabel,
+    websiteLabel: 'SOON',
   },
 ];
 

@@ -8,7 +8,7 @@ export function Footer({onOpenAdmin}: FooterProps) {
       <div className="max-w-[1200px] mx-auto px-6 lg:px-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
         <p>© {new Date().getFullYear()} PT Blue Corporation Indonesia</p>
         <div className="flex items-center gap-4">
-          <span>SCBD Jawa Timur · corporate@bluecorp.co.id</span>
+          <span>Jawa Timur · corporate@bluecorp.co.id</span>
           <button
             type="button"
             onClick={onOpenAdmin}
